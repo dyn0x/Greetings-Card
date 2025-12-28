@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Playfair+Display:wght@700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Font Families */
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-handwriting: 'Great Vibes', cursive;
+
+  /* Default Theme (Festive) - Red/Gold */
+  --theme-bg: 355 78% 95%; /* Very light red */
+  --theme-card-front: 351 83% 40%; /* Deep Red */
+  --theme-card-back: 0 0% 100%; /* White */
+  --theme-text-primary: 351 83% 20%;
+  --theme-text-secondary: 351 40% 40%;
+  --theme-accent: 43 96% 58%; /* Gold */
+  --theme-accent-foreground: 43 96% 20%;
+  
+  /* Shared Base Colors */
+  --background: 355 78% 98%;
+  --foreground: 351 83% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 351 83% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 351 83% 15%;
+  --primary: 351 83% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 351 30% 90%;
+  --secondary-foreground: 351 83% 25%;
+  --muted: 351 30% 96%;
+  --muted-foreground: 351 20% 50%;
+  --accent: 43 96% 58%;
+  --accent-foreground: 43 96% 20%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 351 30% 90%;
+  --input: 351 30% 90%;
+  --ring: 351 83% 55%;
+  --radius: 1rem;
+}
+
+/* Theme: Fireworks (Dark Blue/Purple/Neon) */
+.theme-fireworks {
+  --theme-bg: 260 50% 10%; /* Dark Purple */
+  --theme-card-front: 265 80% 50%; /* Vibrant Purple */
+  --theme-card-back: 260 30% 15%; /* Darker inner */
+  --theme-text-primary: 0 0% 100%;
+  --theme-text-secondary: 260 30% 80%;
+  --theme-accent: 310 90% 65%; /* Pink Neon */
+  --theme-accent-foreground: 0 0% 100%;
+
+  --background: 260 50% 8%;
+  --foreground: 0 0% 95%;
+  --primary: 265 80% 60%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 260 30% 20%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 260 30% 15%;
+  --muted-foreground: 260 20% 70%;
+  --border: 260 30% 25%;
+  --input: 260 30% 25%;
+  --ring: 265 80% 60%;
+}
+
+/* Theme: Cozy (Warm Beige/Orange) */
+.theme-cozy {
+  --theme-bg: 35 30% 96%; /* Warm off-white */
+  --theme-card-front: 28 65% 55%; /* Terracotta */
+  --theme-card-back: 35 40% 98%; /* Cream */
+  --theme-text-primary: 25 40% 25%; /* Brown */
+  --theme-text-secondary: 25 30% 45%;
+  --theme-accent: 145 35% 45%; /* Sage Green */
+  --theme-accent-foreground: 0 0% 100%;
+
+  --background: 35 30% 95%;
+  --foreground: 25 40% 20%;
+  --primary: 28 65% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 35 30% 90%;
+  --secondary-foreground: 25 40% 30%;
+  --muted: 35 30% 92%;
+  --muted-foreground: 25 20% 55%;
+  --border: 35 30% 85%;
+  --input: 35 30% 85%;
+  --ring: 28 65% 55%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+.perspective-1000 {
+  perspective: 1500px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Subtle grain texture overlay */
+.texture-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 50;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
