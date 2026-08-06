@@ -49,3 +49,7 @@ export async function registerRoutes(
 
   return httpServer;
 }
+
+// TODO(Otter): I want to add the email password authentication for login to the site
+// Implement carefully and remove this marker when done.
+
