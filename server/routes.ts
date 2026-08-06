@@ -5,7 +5,8 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 import { db } from "./db";
 import { cards } from "@shared/schema";
-import { sql } from "drizzle-orm";
+import { sql, eq } from "drizzle-orm";
+import bcrypt from "bcryptjs";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -45,6 +46,29 @@ export async function registerRoutes(
       return res.status(404).json({ message: 'Card not found' });
     }
     res.json(card);
+  });
+
+  // Add authentication route
+  app.post('/api/auth/login', async (req, res) => {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Email and password are required' });
+    }
+
+    // Replace with actual user lookup logic
+    const user = await db.select().from(cards).where(eq(cards.recipientName, email)).get();
+    if (!user) {
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
+
+    // Replace with actual session management logic
+    req.session.userId = user.id;
+    res.json({ message: 'Logged in successfully' });
   });
 
   return httpServer;
