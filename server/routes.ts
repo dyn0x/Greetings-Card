@@ -1,11 +1,5 @@
 import type { Express } from "express";
 import type { Server } from "http";
-import { storage } from "./storage";
-import { api } from "@shared/routes";
-import { z } from "zod";
-import { db } from "./db";
-import { cards } from "@shared/schema";
-import { sql } from "drizzle-orm";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -45,6 +39,10 @@ export async function registerRoutes(
       return res.status(404).json({ message: 'Card not found' });
     }
     res.json(card);
+  });
+
+  app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'up' });
   });
 
   return httpServer;
